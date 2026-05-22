@@ -1,4 +1,72 @@
-# Here you can define all your datasets by using simple YAML syntax.
-#
-# Documentation for this file format can be found in "The Data Catalog"
-# Link: https://docs.kedro.org/en/stable/catalog-data/introduction/#data-catalog
+# ============================================================================
+# DATASETS CRUDOS (Entrada)
+# ============================================================================
+
+# ============================================================================
+# DATOS CRUDOS - Solo de lectura (archivos CSV en data/01_raw/)
+# NO se declaran en el catálogo - se cargan directamente en los nodos
+# ============================================================================
+
+# ============================================================================
+# DATOS LIMPIOS (Intermedios)
+# ============================================================================
+
+cleaned_data:
+  type: pickle.PickleDataset
+  filepath: data/02_intermediate/cleaned_datasets.pkl
+
+# ============================================================================
+# DATOS PREPARADOS PARA MODELOS
+# ============================================================================
+
+classification_data:
+  type: pickle.PickleDataset
+  filepath: data/03_primary/classification_data.pkl
+
+regression_data:
+  type: pickle.PickleDataset
+  filepath: data/03_primary/regression_data.pkl
+
+# ============================================================================
+# RESULTADOS DE MODELOS DE CLASIFICACIÓN Y REGRESIÓN
+# ============================================================================
+
+classification_results:
+  type: pickle.PickleDataset
+  filepath: data/06_models/classification_results.pkl
+
+regression_results:
+  type: pickle.PickleDataset
+  filepath: data/06_models/regression_results.pkl
+
+# ============================================================================
+# RESULTADOS DE EVALUACIÓN (Validación Cruzada)
+# ============================================================================
+
+classification_evaluation:
+  type: pandas.CSVDataset
+  filepath: data/07_model_output/classification_evaluation.csv
+
+regression_evaluation:
+  type: pandas.CSVDataset
+  filepath: data/07_model_output/regression_evaluation.csv
+
+# ============================================================================
+# RESULTADOS DE OPTIMIZACIÓN DE HIPERPARÁMETROS
+# ============================================================================
+
+classification_optimization:
+  type: pickle.PickleDataset
+  filepath: data/06_models/classification_optimization.pkl
+
+regression_optimization:
+  type: pickle.PickleDataset
+  filepath: data/06_models/regression_optimization.pkl
+
+# ============================================================================
+# PARÁMETROS (Cargados desde parameters.yml)
+# ============================================================================
+
+parameters:
+  type: YAML
+  filepath: conf/base/parameters.yml
